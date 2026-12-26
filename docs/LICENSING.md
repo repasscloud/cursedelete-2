@@ -132,8 +132,8 @@ released. If the seat was already released through the customer portal,
 the local activation is cleaned up.
 
 Releasing a seat doesn't use any of the licence's rolling transfer
-allowance. Activating a device on a released seat does. The server
-enforces the limit.
+allowance. Activating a device that is new to the licence
+on a released seat does. The server enforces the limit.
 
 ### `renew`
 
