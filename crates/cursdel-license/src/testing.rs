@@ -59,9 +59,7 @@ impl TestSigner {
     pub fn public_key_bytes(&self) -> Vec<u8> {
         match &self.key {
             SigningKey::Ed25519(k) => k.verifying_key().to_bytes().to_vec(),
-            SigningKey::EcdsaP256(k) => {
-                k.verifying_key().to_encoded_point(true).as_bytes().to_vec()
-            }
+            SigningKey::EcdsaP256(k) => k.verifying_key().to_sec1_point(true).as_bytes().to_vec(),
             SigningKey::MlDsa65(k) => {
                 use ml_dsa::Keypair;
                 k.verifying_key().encode().to_vec()

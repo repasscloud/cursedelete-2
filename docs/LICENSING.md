@@ -131,8 +131,9 @@ reached, nothing is removed and the command says the seat was **not**
 released. If the seat was already released through the customer portal,
 the local activation is cleaned up.
 
-Releasing a seat counts towards the licence's rolling transfer allowance,
-which the server enforces.
+Releasing a seat doesn't use any of the licence's rolling transfer
+allowance. Activating a device that is new to the licence
+on a released seat does. The server enforces the limit.
 
 ### `renew`
 
@@ -246,9 +247,9 @@ and the server API are specified in
 [LICENSING-SERVER-BRIEF.md](LICENSING-SERVER-BRIEF.md).
 
 > **Note:** the licensing server publishes the public keys a release
-> trusts, and they are compiled into that release. Until the first keys
-> are added, every licence is reported as signed by an untrusted key and
-> CurseDelete runs as Community.
+> trusts, and they are compiled into that release. 2.1.0 is the first
+> release that trusts `repass-ed25519-2026` and `repass-mldsa65-2026`.
+> Earlier releases reject licences signed with them.
 
 ECDSA-P256-SHA256 and ML-DSA-65 are FIPS-approved algorithms, but
 CurseDelete's pure-Rust implementations are not FIPS-validated modules.

@@ -42,10 +42,15 @@ Targets 2.1.0 (the workspace version is already bumped).
   store. They replace the `license enroll --deploymentkey` call, a
   command that never existed in the Rust CLI, and the step that granted
   Users write access to JSON files in Program Files.
+- `license install` and `license activate` say more clearly what was saved,
+  and for whom.
 - Minimum supported Rust version raised to 1.85 (required by `ml-dsa`).
 
 ### Added
 
+- The licensing server's first production public keys,
+  `repass-ed25519-2026` and `repass-mldsa65-2026`, so this release accepts
+  the licences it issues.
 - `docs/LICENSING-SERVER-BRIEF.md`: the specification for the
   replacement licensing server, with test vectors for all three
   algorithms that are verified in CI. Also the `cursdel-license`
@@ -54,7 +59,9 @@ Targets 2.1.0 (the workspace version is already bumped).
 
 ### Security
 
-- `rustls` 0.23.43 → 0.23.45 (RUSTSEC-2026-0285).
+- Updated every library with a published advisory: `rustls` 0.23.49,
+  `rustls-webpki`, `webpki-roots`, `serde_json`, `url`, `ed25519-dalek` 3
+  and `p256` 0.14. Accepted licences and signatures are unchanged.
 
 ## [2.0.0] - 2026-08-17
 
