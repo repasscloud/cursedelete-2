@@ -46,6 +46,9 @@ Targets 2.1.0 (the workspace version is already bumped).
 
 ### Added
 
+- The licensing server's first production public keys,
+  `repass-ed25519-2026` and `repass-mldsa65-2026`, so this release accepts
+  the licences it issues.
 - `docs/LICENSING-SERVER-BRIEF.md`: the specification for the
   replacement licensing server, with test vectors for all three
   algorithms that are verified in CI. Also the `cursdel-license`
