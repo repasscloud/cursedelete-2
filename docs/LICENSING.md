@@ -131,8 +131,9 @@ reached, nothing is removed and the command says the seat was **not**
 released. If the seat was already released through the customer portal,
 the local activation is cleaned up.
 
-Releasing a seat counts towards the licence's rolling transfer allowance,
-which the server enforces.
+Releasing a seat doesn't use any of the licence's rolling transfer
+allowance. Activating a device on a released seat does. The server
+enforces the limit.
 
 ### `renew`
 

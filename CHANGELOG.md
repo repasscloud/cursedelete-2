@@ -42,6 +42,8 @@ Targets 2.1.0 (the workspace version is already bumped).
   store. They replace the `license enroll --deploymentkey` call, a
   command that never existed in the Rust CLI, and the step that granted
   Users write access to JSON files in Program Files.
+- `license install` and `license activate` say more clearly what was saved,
+  and for whom.
 - Minimum supported Rust version raised to 1.85 (required by `ml-dsa`).
 
 ### Added

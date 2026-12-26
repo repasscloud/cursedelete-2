@@ -17,6 +17,7 @@ use time::format_description::well_known::Rfc3339;
 use time::OffsetDateTime;
 
 use cursdel_core::exit_code::ExitCode;
+use cursdel_license::claims::LicenseClaims;
 use cursdel_license::service::{
     ActivateRequest, ActivationRef, Product, RenewRequest, CODE_ACTIVATION_INACTIVE,
 };
@@ -124,6 +125,30 @@ fn describe_term(term: Term) -> String {
             format!("subscription, expires {}", timestamp(expires_at))
         }
     }
+}
+
+/// What `install` and `activate` print on success, laid out like `status`.
+fn saved_message(
+    done: &str,
+    c: &LicenseClaims,
+    activation_id: Option<&str>,
+    scope: Scope,
+) -> String {
+    let mut text = format!(
+        "Your CurseDelete v{} {} licence is now {done}.\n\nLicence:      {} ({})",
+        c.major_version,
+        c.edition,
+        c.license_id,
+        describe_term(c.term)
+    );
+    if let Some(id) = activation_id {
+        text.push_str(&format!("\nActivation:   {id} (this device)"));
+    }
+    text.push_str(match scope {
+        Scope::User => "\nAvailable to: your user account only",
+        Scope::System => "\nAvailable to: everyone who uses this device",
+    });
+    text
 }
 
 fn write_failed(what: &str, scope: Scope, e: &std::io::Error) -> ExitCode {
@@ -305,14 +330,7 @@ fn install(ctx: &Context, path: &Path, scope: Scope) -> ExitCode {
     }
 
     let c = &verified.claims;
-    println!(
-        "Installed {} licence {} for CurseDelete v{} ({}) in the {} licence store.",
-        c.edition,
-        c.license_id,
-        c.major_version,
-        describe_term(c.term),
-        scope.name()
-    );
+    println!("{}", saved_message("installed", c, None, scope));
     if let Some(prev) = previous.filter(|p| p.claims.license_id != c.license_id) {
         println!(
             "Replaced the previously installed {} licence {}.",
@@ -423,16 +441,9 @@ fn activate(
     }
     let _ = ctx.locations.clear_revocation(scope, &c.license_id);
     println!(
-        "Activated {} licence {} for CurseDelete v{} ({}) in the {} licence store.",
-        c.edition,
-        c.license_id,
-        c.major_version,
-        describe_term(c.term),
-        scope.name()
+        "{}",
+        saved_message("activated", c, activation_id.as_deref(), scope)
     );
-    if let Some(id) = activation_id {
-        println!("This device is activation {id}.");
-    }
     ExitCode::Success
 }
 
@@ -691,6 +702,32 @@ mod tests {
 
     fn licence(edition: Edition) -> String {
         licence_with(edition, |_| {})
+    }
+
+    #[test]
+    fn saved_message_says_what_was_saved_and_for_whom() {
+        let dir = std::env::temp_dir();
+        let ctx = context(&dir);
+        let v = ctx
+            .policy
+            .verify_license(&licence(Edition::Business), ctx.now)
+            .unwrap();
+        let c = &v.claims;
+        assert_eq!(
+            saved_message("activated", c, Some("act_1"), USER),
+            format!(
+                "Your CurseDelete v2 {} licence is now activated.\n\n\
+                 Licence:      {} ({})\n\
+                 Activation:   act_1 (this device)\n\
+                 Available to: your user account only",
+                c.edition,
+                c.license_id,
+                describe_term(c.term)
+            )
+        );
+        let installed = saved_message("installed", c, None, SYSTEM);
+        assert!(!installed.contains("Activation:"));
+        assert!(installed.ends_with("Available to: everyone who uses this device"));
     }
 
     fn certificate(activation_id: &str) -> String {
