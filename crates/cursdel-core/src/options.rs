@@ -71,31 +71,6 @@ impl std::fmt::Display for WorkerPolicy {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn parses_auto_case_insensitively() {
-        assert_eq!("auto".parse::<WorkerPolicy>().unwrap(), WorkerPolicy::Auto);
-        assert_eq!("AUTO".parse::<WorkerPolicy>().unwrap(), WorkerPolicy::Auto);
-    }
-
-    #[test]
-    fn parses_positive_integers() {
-        assert_eq!(
-            "64".parse::<WorkerPolicy>().unwrap(),
-            WorkerPolicy::Fixed(64)
-        );
-    }
-
-    #[test]
-    fn rejects_zero_and_garbage() {
-        assert!("0".parse::<WorkerPolicy>().is_err());
-        assert!("banana".parse::<WorkerPolicy>().is_err());
-    }
-}
-
 /// The fully resolved options for one `cursdel` invocation.
 #[derive(Debug, Clone)]
 pub struct OperationOptions {
@@ -132,5 +107,30 @@ impl OperationOptions {
             kill_locks: self.effective_kill_locks(),
             close_remote_locks: self.close_remote_locks,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_auto_case_insensitively() {
+        assert_eq!("auto".parse::<WorkerPolicy>().unwrap(), WorkerPolicy::Auto);
+        assert_eq!("AUTO".parse::<WorkerPolicy>().unwrap(), WorkerPolicy::Auto);
+    }
+
+    #[test]
+    fn parses_positive_integers() {
+        assert_eq!(
+            "64".parse::<WorkerPolicy>().unwrap(),
+            WorkerPolicy::Fixed(64)
+        );
+    }
+
+    #[test]
+    fn rejects_zero_and_garbage() {
+        assert!("0".parse::<WorkerPolicy>().is_err());
+        assert!("banana".parse::<WorkerPolicy>().is_err());
     }
 }

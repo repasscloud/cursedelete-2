@@ -57,7 +57,9 @@ Targets 2.1.0 (the workspace version is already bumped).
 
 ### Security
 
-- `rustls` 0.23.43 → 0.23.45 (RUSTSEC-2026-0285).
+- Updated every library with a published advisory: `rustls` 0.23.49,
+  `rustls-webpki`, `webpki-roots`, `serde_json`, `url`, `ed25519-dalek` 3
+  and `p256` 0.14. Accepted licences and signatures are unchanged.
 
 ## [2.0.0] - 2026-08-17
 

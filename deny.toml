@@ -66,6 +66,8 @@ allow = [
     # webpki-roots (Mozilla's bundled root CA list, pulled in transitively
     # via ureq's TLS backend in cursdel-license).
     "CDLA-Permissive-2.0",
+    # foldhash (hash function, transitive dependency of serde_json).
+    "Zlib",
     # subtle (constant-time crypto primitives, transitive dependency of
     # p256/ecdsa in cursdel-license).
     "BSD-3-Clause",
